@@ -1,0 +1,1018 @@
+{
+  "schemaVersion": 1,
+  "scope": "SCRUM-453",
+  "mode": "local_read_only",
+  "summary": {
+    "findings": 143,
+    "byType": {
+      "documentation": 143
+    },
+    "specificCoverageFound": false
+  },
+  "findings": [
+    {
+      "type": "documentation",
+      "source": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-asistente-html-powershell/01-Operacion.md",
+      "title": "Documentación relacionada: 01-Operacion.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ocr-alineado-asistente/01-Contrato-Inventario-Y-Diagramas.md",
+      "title": "Documentación relacionada: 01-Contrato-Inventario-Y-Diagramas.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Administracion/AsistenteLocal/Core/SCRUM-PENDIENTE-sql-ocr-alineado-asistente/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/Administracion/Core/MANUAL-PASO-A-PASO-PERFIL-RBAC-MENU-OCR-ALMACENAMIENTO.md",
+      "title": "Documentación relacionada: MANUAL-PASO-A-PASO-PERFIL-RBAC-MENU-OCR-ALMACENAMIENTO.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "title": "Documentación relacionada: PROMPT-BE-04-API-ASIGNAR-REVOCAR-PERMISOS-PERFIL.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/Administracion/Core/SCRUM-PENDIENTE-plan-implementacion-rbac/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/GestionRespuesta/AgenteContext/ContextoHistorico/Contrato-Administracion-Historica-Nucleo-OCR.md",
+      "title": "Documentación relacionada: Contrato-Administracion-Historica-Nucleo-OCR.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/GestionRespuesta/AgenteContext/ContextoHistorico/Frontend/10-fe-politica-ocr-por-gabinete.md",
+      "title": "Documentación relacionada: 10-fe-politica-ocr-por-gabinete.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/GestionRespuesta/AgenteContext/Implementacio/Inventario-Jira-Prompts-Agente-Redactor-20261022.md",
+      "title": "Documentación relacionada: Inventario-Jira-Prompts-Agente-Redactor-20261022.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/GestionRespuesta/AgenteContext/Implementacio/Orden-Consolidado-Tickets-Jira-OCR-Contextos-Agente-Redactor.md",
+      "title": "Documentación relacionada: Orden-Consolidado-Tickets-Jira-OCR-Contextos-Agente-Redactor.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/ServicioDocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/04-api-politicas-consulta-autorizada.md",
+      "title": "Documentación relacionada: 04-api-politicas-consulta-autorizada.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/ServicioDocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/07-autorizacion-administrativa-rbac-storage.md",
+      "title": "Documentación relacionada: 07-autorizacion-administrativa-rbac-storage.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/Architecture/ServicioDocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/01-Resumen.md",
+      "title": "Documentación relacionada: 01-Resumen.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/02-Modelo-De-Requerimientos.md",
+      "title": "Documentación relacionada: 02-Modelo-De-Requerimientos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/03-Cambios-Tecnicos.md",
+      "title": "Documentación relacionada: 03-Cambios-Tecnicos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/04-Funciones.md",
+      "title": "Documentación relacionada: 04-Funciones.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/05-Contratos-Api.md",
+      "title": "Documentación relacionada: 05-Contratos-Api.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/06-Documento-Tecnico-Frontend.md",
+      "title": "Documentación relacionada: 06-Documento-Tecnico-Frontend.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/07-Pruebas.md",
+      "title": "Documentación relacionada: 07-Pruebas.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/08-Observabilidad.md",
+      "title": "Documentación relacionada: 08-Observabilidad.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/09-Riesgos-Y-Compatibilidad.md",
+      "title": "Documentación relacionada: 09-Riesgos-Y-Compatibilidad.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Contratos/Diccionario-De-Campos.md",
+      "title": "Documentación relacionada: Diccionario-De-Campos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/05-Contratos-Y-Modelos.md",
+      "title": "Documentación relacionada: 05-Contratos-Y-Modelos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Diagramas/06-Secuencia-Administrativa.md",
+      "title": "Documentación relacionada: 06-Secuencia-Administrativa.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/Correccion-Documental.md",
+      "title": "Documentación relacionada: Correccion-Documental.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Evidencias/Correcciones-E2E.md",
+      "title": "Documentación relacionada: Correcciones-E2E.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/DocuArchi.Api-DocumentProcessingServiceCollectionExtensions.md",
+      "title": "Documentación relacionada: DocuArchi.Api-DocumentProcessingServiceCollectionExtensions.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/DocuArchi.Api-StorageProcessingController.md",
+      "title": "Documentación relacionada: DocuArchi.Api-StorageProcessingController.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/DocuArchi.Api-StorageProcessingHttpBoundaryAttribute.md",
+      "title": "Documentación relacionada: DocuArchi.Api-StorageProcessingHttpBoundaryAttribute.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.DTOs-StorageProcessingPolicyDtos.md",
+      "title": "Documentación relacionada: MiApp.DTOs-StorageProcessingPolicyDtos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.DTOs-StorageProcessingTextQueryDtos.md",
+      "title": "Documentación relacionada: MiApp.DTOs-StorageProcessingTextQueryDtos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Models-StorageProcessingResultModels.md",
+      "title": "Documentación relacionada: MiApp.Models-StorageProcessingResultModels.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-AgentContextRepository.md",
+      "title": "Documentación relacionada: MiApp.Repository-AgentContextRepository.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingAdministrativeOperationRepository.md",
+      "title": "Documentación relacionada: MiApp.Repository-StorageProcessingAdministrativeOperationRepository.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingAdministrativeReadRepository.md",
+      "title": "Documentación relacionada: MiApp.Repository-StorageProcessingAdministrativeReadRepository.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingBackfillRepository.md",
+      "title": "Documentación relacionada: MiApp.Repository-StorageProcessingBackfillRepository.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingDispatchRepository.md",
+      "title": "Documentación relacionada: MiApp.Repository-StorageProcessingDispatchRepository.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingReadAuthorizationRepository.md",
+      "title": "Documentación relacionada: MiApp.Repository-StorageProcessingReadAuthorizationRepository.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Repository-StorageProcessingTextQueryRepository.md",
+      "title": "Documentación relacionada: MiApp.Repository-StorageProcessingTextQueryRepository.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-DocumentProcessingErrorResponseFactory.md",
+      "title": "Documentación relacionada: MiApp.Services-DocumentProcessingErrorResponseFactory.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-StorageProcessingAdministrationService.md",
+      "title": "Documentación relacionada: MiApp.Services-StorageProcessingAdministrationService.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-StorageProcessingApiErrors.md",
+      "title": "Documentación relacionada: MiApp.Services-StorageProcessingApiErrors.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-StorageProcessingResultService.md",
+      "title": "Documentación relacionada: MiApp.Services-StorageProcessingResultService.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-StorageProcessingTextQueryService.md",
+      "title": "Documentación relacionada: MiApp.Services-StorageProcessingTextQueryService.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/MiApp.Services-StorageProcessingTextVersionService.md",
+      "title": "Documentación relacionada: MiApp.Services-StorageProcessingTextVersionService.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Funciones/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Despliegue-Y-Recuperacion.md",
+      "title": "Documentación relacionada: Despliegue-Y-Recuperacion.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Menu-Administrativo/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Persistencia-Y-Transacciones.md",
+      "title": "Documentación relacionada: Persistencia-Y-Transacciones.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Implementacion/Traspaso-Contratos.md",
+      "title": "Documentación relacionada: Traspaso-Contratos.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/01-GET-Politica.md",
+      "title": "Documentación relacionada: 01-GET-Politica.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/02-PUT-Politica.md",
+      "title": "Documentación relacionada: 02-PUT-Politica.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/03-PUT-Pausa.md",
+      "title": "Documentación relacionada: 03-PUT-Pausa.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/04-GET-Intenciones.md",
+      "title": "Documentación relacionada: 04-GET-Intenciones.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/05-GET-Intencion.md",
+      "title": "Documentación relacionada: 05-GET-Intencion.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/06-POST-Reintento.md",
+      "title": "Documentación relacionada: 06-POST-Reintento.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/07-POST-Backfill.md",
+      "title": "Documentación relacionada: 07-POST-Backfill.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/08-GET-Operacion.md",
+      "title": "Documentación relacionada: 08-GET-Operacion.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/09-POST-Reanudar-Operacion.md",
+      "title": "Documentación relacionada: 09-POST-Reanudar-Operacion.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/10-GET-Texto-Documento.md",
+      "title": "Documentación relacionada: 10-GET-Texto-Documento.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/11-GET-Busqueda-Texto.md",
+      "title": "Documentación relacionada: 11-GET-Busqueda-Texto.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/01-GET-Politica/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/01-GET-Politica/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/01-GET-Politica/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/01-GET-Politica/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/01-GET-Politica/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/02-PUT-Politica/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/02-PUT-Politica/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/02-PUT-Politica/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/02-PUT-Politica/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/02-PUT-Politica/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/03-PUT-Pausa/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/03-PUT-Pausa/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/03-PUT-Pausa/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/03-PUT-Pausa/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/03-PUT-Pausa/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/04-GET-Intenciones/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/04-GET-Intenciones/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/04-GET-Intenciones/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/04-GET-Intenciones/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/04-GET-Intenciones/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/05-GET-Intencion/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/05-GET-Intencion/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/05-GET-Intencion/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/05-GET-Intencion/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/05-GET-Intencion/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/06-POST-Reintento/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/06-POST-Reintento/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/06-POST-Reintento/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/06-POST-Reintento/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/06-POST-Reintento/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/07-POST-Backfill/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/07-POST-Backfill/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/07-POST-Backfill/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/07-POST-Backfill/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/07-POST-Backfill/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/08-GET-Operacion/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/08-GET-Operacion/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/08-GET-Operacion/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/08-GET-Operacion/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/08-GET-Operacion/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/09-POST-Reanudar-Operacion/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/09-POST-Reanudar-Operacion/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/09-POST-Reanudar-Operacion/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/09-POST-Reanudar-Operacion/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/09-POST-Reanudar-Operacion/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/10-GET-Texto-Documento/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/10-GET-Texto-Documento/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/10-GET-Texto-Documento/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/10-GET-Texto-Documento/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/10-GET-Texto-Documento/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/11-GET-Busqueda-Texto/01-Casos-De-Uso.md",
+      "title": "Documentación relacionada: 01-Casos-De-Uso.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/11-GET-Busqueda-Texto/02-Secuencia.md",
+      "title": "Documentación relacionada: 02-Secuencia.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/11-GET-Busqueda-Texto/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/11-GET-Busqueda-Texto/04-Clases.md",
+      "title": "Documentación relacionada: 04-Clases.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/11-GET-Busqueda-Texto/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/Diagramas/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Integracion/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Maqueta/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Pruebas/Matriz-E2E.md",
+      "title": "Documentación relacionada: Matriz-E2E.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Pruebas/Resultados-E2E.md",
+      "title": "Documentación relacionada: Resultados-E2E.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-453-politicas-consulta-autorizada/Sql/03-rollback-aplicacion.md",
+      "title": "Documentación relacionada: 03-rollback-aplicacion.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/01-Arquitectura.md",
+      "title": "Documentación relacionada: 01-Arquitectura.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/01-Resumen.md",
+      "title": "Documentación relacionada: 01-Resumen.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/04-Funciones.md",
+      "title": "Documentación relacionada: 04-Funciones.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/05-Contratos-Api.md",
+      "title": "Documentación relacionada: 05-Contratos-Api.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/06-Documento-Tecnico-Frontend.md",
+      "title": "Documentación relacionada: 06-Documento-Tecnico-Frontend.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/09-Riesgos-Y-Compatibilidad.md",
+      "title": "Documentación relacionada: 09-Riesgos-Y-Compatibilidad.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Diagramas/03-Estados.md",
+      "title": "Documentación relacionada: 03-Estados.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Evidencias/E2E/A/scrum509-e2ea-a3698b57483d4b7c/Fuentes/Plan-RBAC-Login-referencia-posterior.md",
+      "title": "Documentación relacionada: Plan-RBAC-Login-referencia-posterior.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Implementacion/Transicion.md",
+      "title": "Documentación relacionada: Transicion.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Pruebas/Hallazgos-E2E-D.md",
+      "title": "Documentación relacionada: Hallazgos-E2E-D.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Pruebas/Plan-Datos-Existentes.md",
+      "title": "Documentación relacionada: Plan-Datos-Existentes.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Pruebas/Plan-Prerrequisito-453.md",
+      "title": "Documentación relacionada: Plan-Prerrequisito-453.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/Pruebas/Plan-RBAC-Login.md",
+      "title": "Documentación relacionada: Plan-RBAC-Login.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-509-autorizacion-administrativa-rbac/README.md",
+      "title": "Documentación relacionada: README.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    },
+    {
+      "type": "documentation",
+      "source": "Docs/GestionCorrespondencia/GestionSolicitud/AgentContext/Core/SCRUM-433-indexacion-contexto-documental-solicitud/11-Inventario-E2E-Reutilizacion.md",
+      "title": "Documentación relacionada: 11-Inventario-E2E-Reutilizacion.md",
+      "command": null,
+      "detail": "Referencia técnica versionada; revisar antes de crear una prueba nueva."
+    }
+  ],
+  "recommendations": [
+    "No hay cobertura específica para 'SCRUM-453'; documentar el vacío y declarar un escenario seguro si el flujo genérico no expresa la semántica requerida."
+  ]
+}

@@ -37,7 +37,7 @@ Publicado en Jira como [SCRUM-509](https://contasoftcompany.atlassian.net/browse
 - ContextoSolicitud/Prompts/03: listado, membresía, estados y reconciliación consumen la extracción compartida.
 - ContextoSolicitud/Prompts/04: ahora define el adaptador de resultados comunes; no contiene un segundo extractor. Esta fase 5 integra/reutiliza ese adaptador.
 - ContextoSolicitud/Prompts/05 y 06: completar el mismo endpoint/tool y probar disponibilidad, referencias versionadas, autorización y recorrido con almacenamiento.
-- Antes de ejecutar fase 5 deben existir las bases de contratos, persistencia y listado de ContextoSolicitud 01–03, adaptadas a fase 1. Si faltan, implementarlas dentro de esa fase con su trazabilidad; no simularlas ni declarar integración terminada solo con una interfaz.
+- Antes de ejecutar fase5/SCRUM-454 deben estar entregados SCRUM-431..435, incluidos contratos, persistencia, indexación, adaptador y API preparada. Esta fase integra productores/preparación durable y corrige brechas concretas; no reconstruye esas bases ni la tool. Si falta un prerrequisito, registrarlo como pendiente antes de implementar, sin simular integración terminada.
 
 ## Decisiones de esta propuesta
 
@@ -49,3 +49,7 @@ Publicado en Jira como [SCRUM-509](https://contasoftcompany.atlassian.net/browse
 6. Documento excluido no se marca listo ni se fuerza OCR desde la tool. Contexto comunica cobertura incompleta.
 7. Documentos antiguos: backfill administrativo explícito, paginado y reanudable.
 8. Las rutas HTTP nuevas y nombres de tablas propuestos deben contrastarse con el checkout real y congelarse en OpenAPI/migraciones en fase 1; nunca tratarlos como ya implementados.
+
+## Refinamiento de integración SCRUM-454
+
+[Diseño y evidencia inicial de SCRUM-454](../../../DocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/Core/SCRUM-454-integracion-contexto-solicitud/README.md). El prompt05 distingue admisión/preparación de fondo y consulta HTTP de lectura. Este enlace registra el diseño; todavía no certifica implementación, E2E ni despliegue. La fuente Jira inicial se conserva como contexto histórico y se sincroniza el alcance ejecutable actualizado.

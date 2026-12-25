@@ -1,0 +1,111 @@
+{
+  "issue": "SCRUM-454",
+  "phase": "discovery",
+  "reviewedAtUtc": "2026-12-25T16:06:04.987Z",
+  "repositories": [
+    {
+      "repo": "DocuArchiCore",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore",
+      "branch": "main",
+      "head": "ed37daa35a7c38ffa256f306da5c0eb0362431e5"
+    },
+    {
+      "repo": "DocuArchi.Api",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchi.Api",
+      "branch": "main",
+      "head": "28ac64260d3fe21f9a35ad24f7630452c9ce3bfe"
+    },
+    {
+      "repo": "MiApp.DTOs",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.DTOs",
+      "branch": "main",
+      "head": "fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030"
+    },
+    {
+      "repo": "MiApp.Services",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Services",
+      "branch": "main",
+      "head": "a505454240cd2442294dc3695ac5fcfd94969c0f"
+    },
+    {
+      "repo": "MiApp.Repository",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Repository",
+      "branch": "main",
+      "head": "79fe934c705734be372f7243f0062ae31f6600f5"
+    },
+    {
+      "repo": "MiApp.Models",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\MiApp.Models",
+      "branch": "main",
+      "head": "80ef130b6d8269de13663deed2429275430db209"
+    },
+    {
+      "repo": "DocuArchiCore.Abstractions",
+      "root": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\DocuArchiCore.Abstractions",
+      "branch": "main",
+      "head": "d3208150e16bdebeeddbbb50b018fedd77f0fd65"
+    }
+  ],
+  "sourcesRead": [
+    {
+      "file": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/SolicitudDocumentalContextIndexingService.cs",
+      "sha256": "39749ca7419db426039fdb674a53fe01e0e147a6b405f94f70e976ab1ad11d62"
+    },
+    {
+      "file": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/Indexing/ReconciliacionIndexacionSolicitudService.cs",
+      "sha256": "cca976a9090932337ff087d36040171cf2c5a7319e97093eead61d161412e916"
+    },
+    {
+      "file": "../MiApp.Services/Service/GestionCorrespondencia/GestionSolicitud/AgentContext/DocumentExtraction/SolicitudDocumentalExtractionService.cs",
+      "sha256": "a30acf29fd60b93e02687c8dd441489c06c003dfc1e24486fd7e5067f5d9542a"
+    },
+    {
+      "file": "../DocuArchi.Api/Infrastructure/HostedServices/OcrWorkerHostedService.cs",
+      "sha256": "3579ad5f8947791363566e6d7abac52827a580b4d847e5e6aabdf0ffa121b968"
+    },
+    {
+      "file": "../DocuArchi.Api/Infrastructure/HostedServices/OfficeWorkerHostedService.cs",
+      "sha256": "ee81cdc31de2dda0e4abc0f27a86661e8735f78bad0963c0839f8f9f29d30855"
+    },
+    {
+      "file": "../DocuArchi.Api/Infrastructure/DependencyInjection/SolicitudDocumentalContextServiceCollectionExtensions.cs",
+      "sha256": "0cf928cc532d70dcd59c519a5b6b3d20d30b40c0a7be50174489e4af6d1b4fc9"
+    },
+    {
+      "file": "Docs/Architecture/ServicioDocumentProcessing/IntegracionAlmacenamientoContextoSolicitud/05-adaptador-contexto-solicitud.md",
+      "sha256": "62e277de72364845a430f7b2aa95009bb16f5176553f76ea8b1f5ff763bc17d1"
+    },
+    {
+      "file": "Docs/Architecture/GestionRespuesta/AgenteContext/Implementacio/Orden-Consolidado-Tickets-Jira-OCR-Contextos-Agente-Redactor.md",
+      "sha256": "cae886c09817d52a9bda0559e8a6bacf0ced1b0ed9ce8e021024c03d3bde7fd1"
+    }
+  ],
+  "findings": [
+    {
+      "id": "INITIAL_ADMISSION_CALLER",
+      "status": "requires_refinement",
+      "evidence": "La búsqueda literal en Services y Api de producción encontró IndexarContextoSolicitudAsync solo en la interfaz y su implementación. Los workers llaman a ReconciliarPendientesAsync para trabajos ya admitidos. Revisar invocación dinámica y productores de dominio antes de fijar solución."
+    },
+    {
+      "id": "SCOPE_ALIGNMENT",
+      "status": "requires_refinement",
+      "evidence": "El prompt 05 y README permiten completar bases y tool. La guía consolidada exige 431–435 entregados y restringe 454 a integración y brechas. Alinear fuente/Jira antes de implementar; no reconstruir proveedor, controller, índice ni extractor."
+    }
+  ],
+  "constraints": [
+    "Consulta HTTP de lectura; preparación y seguimiento durables fuera de HTTP.",
+    "No aplicar SQL: el usuario aplica scripts de esquema cuando realmente sean necesarios tras inventario.",
+    "IdRespuestaRadicado opcional; ra_respuesta_radicado solo ID_RESPUESTA_RADICADO,RADICADO,ID_REMIT_DEST_INT,ID_AREA.",
+    "Reutilizar E2E existentes con datos reales y evidencias de entrada/salida y tablas; una compilación o mock no es E2E.",
+    "Aplicar DOC-01..08,radiografia-v1,LEG-01..08 y ERR-01..08 según alcance, incluyendo enlaces explícitos a repos hermanos."
+  ],
+  "existingE2E": [
+    "Tools/e2e-agent/run-scrum433-worker-live.cjs",
+    "Tools/e2e-agent/run-scrum433-invalidaciones-reversibles.cjs",
+    "Tools/e2e-agent/run-scrum434-existing-results.cjs",
+    "Tools/e2e-agent/src/scrum435PreparedHttpChecks.cjs",
+    "Tools/e2e-agent/run-scrum453-live.cjs"
+  ],
+  "testsExecuted": false,
+  "implementationStarted": false
+}
