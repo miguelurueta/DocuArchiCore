@@ -6,7 +6,7 @@
   "flowRunId": "5635766ee0df4dab801febc74f49e1a6",
   "topologyTemplate": "none",
   "createdAtUtc": "2026-12-23T18:50:14.5406926Z",
-  "updatedAtUtc": "2026-12-25T00:24:59.912Z",
+  "updatedAtUtc": "2026-12-25T00:46:05.118Z",
   "repos": [
     {
       "name": "DocuArchi.Api",
@@ -30,7 +30,7 @@
         "dependencySha": "MiApp.DTOs=fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030;MiApp.Services=a505454240cd2442294dc3695ac5fcfd94969c0f",
         "lastCheckedAtUtc": "2026-12-25T00:02:37.921Z",
         "errorCode": "",
-        "nextAction": "Integrado con CI propio aprobado; arbol identico al commit validado.",
+        "nextAction": "",
         "validatedCommit": "af7b6734d1b0f90326a2e42a5ecdb903ce583fa1"
       },
       "merge": {
@@ -38,8 +38,8 @@
         "mergedAtUtc": "2026-12-25T00:01:54Z"
       },
       "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "merged"
+      "opsArchive": "done",
+      "status": "archived"
     },
     {
       "name": "DocuArchiCore",
@@ -55,25 +55,30 @@
       "pr": {
         "url": "https://github.com/miguelurueta/DocuArchiCore/pull/826",
         "number": 826,
-        "state": "ready_to_merge"
+        "state": "merged"
       },
       "validation": {
         "mode": "full_reconstruct",
         "runId": "51692026918",
         "conclusion": "success",
         "dependencySha": "DocuArchi.Api=28ac64260d3fe21f9a35ad24f7630452c9ce3bfe;MiApp.DTOs=fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030;MiApp.Services=a505454240cd2442294dc3695ac5fcfd94969c0f",
-        "lastCheckedAtUtc": "2026-12-25T00:24:59.904Z",
+        "lastCheckedAtUtc": "2026-12-25T00:31:19.9551281Z",
         "errorCode": "",
-        "nextAction": "Integrar Core autorizado tras CI del HEAD documental vigente; misma unidad inmutable de cierre49/49.",
-        "validatedCommit": "3e0b9e761c8dc85dffb76f1621a3871f9eb365f0"
+        "nextAction": "Implementación integrada; archivo y entrega local final pendientes.",
+        "validatedCommit": "3e0b9e761c8dc85dffb76f1621a3871f9eb365f0",
+        "finalMetadataGate": {
+          "runId": "51693671827",
+          "head": "1b3c28f66fbb809143332e6430f4a29f7c9eeb3c",
+          "conclusion": "success"
+        }
       },
       "merge": {
-        "sha": "",
-        "mergedAtUtc": ""
+        "sha": "9dc437ebec218281c28722c3a0eec836d1caa6d7",
+        "mergedAtUtc": "2026-12-25T00:31:22.7115110Z"
       },
       "opsNew": "pending",
-      "opsArchive": "pending",
-      "status": "ready_to_merge"
+      "opsArchive": "done",
+      "status": "archived"
     },
     {
       "name": "DocuArchiCore.Abstractions",
@@ -152,7 +157,7 @@
         "dependencySha": "",
         "lastCheckedAtUtc": "2026-12-25T00:02:37.919Z",
         "errorCode": "",
-        "nextAction": "Integrado con CI propio aprobado; arbol identico al commit validado.",
+        "nextAction": "",
         "validatedCommit": "9b6b6266c31b386134803991c71a0bda77bc174c"
       },
       "merge": {
@@ -160,8 +165,8 @@
         "mergedAtUtc": "2026-12-24T23:23:54Z"
       },
       "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "merged"
+      "opsArchive": "done",
+      "status": "archived"
     },
     {
       "name": "MiApp.Services",
@@ -184,7 +189,7 @@
         "dependencySha": "MiApp.DTOs=fae07eef39f63f5e6c7f1b2bf9c5e638c0d80030",
         "lastCheckedAtUtc": "2026-12-25T00:02:37.921Z",
         "errorCode": "",
-        "nextAction": "Integrado con CI propio aprobado; arbol identico al commit validado.",
+        "nextAction": "",
         "validatedCommit": "7c6e3ff4ed68669346c28d7e9a1ad5bd92a867e5"
       },
       "merge": {
@@ -192,8 +197,8 @@
         "mergedAtUtc": "2026-12-24T23:49:17Z"
       },
       "opsNew": "done",
-      "opsArchive": "pending",
-      "status": "merged"
+      "opsArchive": "done",
+      "status": "archived"
     },
     {
       "name": "MiApp.Repository",
@@ -268,14 +273,14 @@
     "final": "pending"
   },
   "archive": {
-    "state": "not_started",
-    "worktreePath": "",
-    "branch": "",
-    "prUrl": "",
-    "prNumber": "",
-    "commitSha": "",
+    "branch": "archive/scrum-435-agente-redactor-respuesta-api",
     "archiveCommitSha": "",
-    "preparedAtUtc": "",
-    "remoteVerifiedAtUtc": ""
+    "commitSha": "",
+    "state": "prepared",
+    "prNumber": "",
+    "remoteVerifiedAtUtc": "",
+    "prUrl": "",
+    "worktreePath": "D:\\imagenesda\\GestorDocumental\\DocuArchiCore\\.tmp\\opsxj-archive\\scrum-435",
+    "preparedAtUtc": "2026-12-25T00:43:13.8880938Z"
   }
 }
